@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>Courses | IntelliRise</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+    <%- include('partials/header', { isHome: false }) %>
+    <main class="page">
+        <section class="page-heading">
+            <p class="eyebrow">FIND YOUR NEXT SKILL</p>
+            <h1>Courses for your next chapter.</h1>
+            <p class="page-intro">Explore practical subjects, compare course details, and choose what you would like to learn next.</p>
+        </section>
+        <div class="course-search-wrap">
+            <label for="course-search">Find your next course</label>
+            <input class="course-search" id="course-search" type="search" placeholder="Search courses, topics, or skills">
+        </div>
+        <p class="empty-message" id="empty-message" hidden>No courses match your search. Try another term.</p>
+        <section class="course-grid" aria-label="Available courses">
+            <% coursedata.forEach(course => { %>
+                <article class="course-card">
+                    <div class="course-card-top">
+                        <span class="course-category"><%= course.category %></span>
+                        <span class="course-level"><%= course.level %></span>
+                    </div>
+                    <h3><%= course.name %></h3>
+                    <p class="course-description"><%= course.description %></p>
+                    <div class="course-meta">
+                        <span><span class="meta-icon" aria-hidden="true">◷</span><%= course.duration %></span>
+                        <span><span class="meta-icon" aria-hidden="true">◎</span><%= course.instructor %></span>
+                    </div>
+                    <div class="course-card-bottom">
+                        <strong class="course-price"><%= course.price === 0 ? 'Free' : course.price %></strong>
+                        <a class="course-arrow" href="/signup" aria-label="Get started with <%= course.name %>">&rarr;</a>
+                    </div>
+                </article>
+            <% }); %>
+        </section>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>
