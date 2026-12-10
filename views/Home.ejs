@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <meta name="description" content="Learn Smarter. Rise Further. Discover practical courses and build skills with IntelliRise.">
+    <title>IntelliRise | Learn Smarter. Rise Further.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+    <%- include('partials/header', { isHome: true }) %>
+    <main>
+        <section class="hero home-section" id="home">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> Learn Smarter. Rise Further.</p>
+                    <% if (currentUser) { %>
+                        <h1>Welcome back,<br><span><%= currentUser.name %>.</span></h1>
+                        <p class="hero-description">Your next idea, skill, or opportunity can start with one course.</p>
+                    <% } else { %>
+                        <h1>Unlock Your Potential<br><span>with Smarter Learning</span></h1>
+                        <p class="hero-description">Discover a smarter way to learn, develop new skills, and accelerate your personal growth with IntelliRise.</p>
+                    <% } %>
+                    <div class="hero-actions">
+                        <a class="button" href="#course">Start Learning <span aria-hidden="true">&rarr;</span></a>
+                        <% if (currentUser) { %>
+                            <a class="button button-outline" href="#account">Your account</a>
+                        <% } else { %>
+                            <a class="button button-outline" href="#aboutus">Explore Platform</a>
+                        <% } %>
+                    </div>
+                    <p class="hero-note">Learn at your pace. Put your skills to work.</p>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+                    <div class="hero-learning-card">
+                        <span class="learning-mark">IR</span>
+                        <span class="learning-label">YOUR NEXT CHAPTER</span>
+                        <strong>Think clearly.<br>Grow boldly.</strong>
+                        <span class="learning-line"></span>
+                        <span class="learning-caption">One lesson at a time</span>
+                    </div>
+                    <span class="hero-spark spark-one">✳</span>
+                    <span class="hero-spark spark-two">✦</span>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#course"><span></span> Scroll to explore</a>
+        </section>
+
+        <% if (currentUser) { %>
+            <section class="section-shell account-section home-section" id="account">
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR INTELLIRISE</p>
+                    <h2>Your learning space</h2>
+                    <p>You're signed in. Explore the courses below whenever you're ready.</p>
+                </div>
+                <div class="account-card">
+                    <div class="account-avatar" aria-hidden="true"><%= currentUser.name.charAt(0).toUpperCase() %></div>
+                    <div>
+                        <span class="card-kicker">SIGNED IN AS</span>
+                        <h3><%= currentUser.name %></h3>
+                        <p><%= currentUser.email %></p>
+                        <span class="account-id">Account ID · <%= currentUser.id %></span>
+                    </div>
+                </div>
+            </section>
+        <% } %>
+
+        <section class="section-shell home-section" id="course">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="eyebrow">LEARN SOMETHING NEW</p>
+                    <h2>Find a course that moves you forward.</h2>
+                    <p>Practical subjects, clear outcomes, and room to learn at your own pace.</p>
+                </div>
+                <a class="text-link" href="/course">View all courses <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="course-search-wrap">
+                <label for="course-search">Find your next course</label>
+                <input class="course-search" id="course-search" type="search" placeholder="Search courses, topics, or skills">
+            </div>
+            <p class="empty-message" id="empty-message" hidden>No courses match your search. Try another term.</p>
+            <div class="course-grid">
+                <% coursedata.forEach(course => { %>
+                    <article class="course-card">
+                        <div class="course-card-top">
+                            <span class="course-category"><%= course.category %></span>
+                            <span class="course-level"><%= course.level %></span>
+                        </div>
+                        <h3><%= course.name %></h3>
+                        <p class="course-description"><%= course.description %></p>
+                        <div class="course-meta">
+                            <span><span class="meta-icon" aria-hidden="true">◷</span><%= course.duration %></span>
+                            <span><span class="meta-icon" aria-hidden="true">◎</span><%= course.instructor %></span>
+                        </div>
+                        <div class="course-card-bottom">
+                            <strong class="course-price"><%= course.price === 0 ? 'Free' : course.price %></strong>
+                            <a class="course-arrow" href="/course" aria-label="Explore <%= course.name %>">&rarr;</a>
+                        </div>
+                    </article>
+                <% }); %>
+            </div>
+        </section>
+
+        <section class="feature-band">
+            <div class="section-shell feature-layout">
+                <div class="section-heading">
+                    <p class="eyebrow eyebrow-light">BUILT FOR REAL LIFE</p>
+                    <h2>Learning that fits the way you live.</h2>
+                    <p>Make progress on your terms, with a clear next step whenever you're ready.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span class="feature-number">01</span>
+                        <h3>Choose your direction</h3>
+                        <p>Explore a range of subjects and find a course that matches your interests.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-number">02</span>
+                        <h3>Learn at your pace</h3>
+                        <p>Course durations are clear, so you can plan learning around your schedule.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-number">03</span>
+                        <h3>Build practical skills</h3>
+                        <p>Focus on useful skills you can carry into your work and everyday life.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-shell home-section" id="aboutus">
+            <div class="about-layout">
+                <div class="about-visual" aria-hidden="true">
+                    <span class="about-letter">e</span>
+                    <span class="about-caption">EDUCATION, WITH ROOM TO GROW</span>
+                </div>
+                <div class="section-heading">
+                    <p class="eyebrow">ABOUT INTELLIRISE</p>
+                    <h2>Good learning opens new possibilities.</h2>
+                    <p>IntelliRise helps learners discover courses and build practical skills at their own pace. Explore new subjects, find a course that fits your goals, and take the next step in learning.</p>
+                    <a class="text-link" href="/aboutus">More about IntelliRise <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy-strip home-section" id="privacypolicy">
+            <div class="section-shell privacy-layout">
+                <div>
+                    <p class="eyebrow">YOUR INFORMATION MATTERS</p>
+                    <h2>Privacy should be clear.</h2>
+                    <p>Read how IntelliRise handles account information and what to know when using this site.</p>
+                </div>
+                <a class="button button-outline" href="/privacypolicy">Read the privacy policy <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </section>
+
+        <section class="section-shell home-section" id="team">
+            <div class="section-heading">
+                <p class="eyebrow">PEOPLE BEHIND EDSTAR</p>
+                <h2>Built around a love of learning.</h2>
+                <p>We're working to make discovering and learning new skills easier.</p>
+                <a class="text-link" href="/team">Meet the team <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </section>
+
+        <% if (!currentUser) { %>
+            <section class="join-band">
+                <div class="section-shell join-layout">
+                    <div>
+                        <p class="eyebrow eyebrow-light">YOUR NEXT STEP STARTS HERE</p>
+                        <h2>Ready to learn something new?</h2>
+                        <p>Create an account to get started with IntelliRise.</p>
+                    </div>
+                    <a class="button button-light" href="/signup">Join IntelliRise <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </section>
+        <% } %>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>
