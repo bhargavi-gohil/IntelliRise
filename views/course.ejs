@@ -36,12 +36,15 @@
                     </div>
                     <div class="course-card-bottom">
                         <strong class="course-price"><%= course.price === 0 ? 'Free' : course.price %></strong>
+                        <button class="button button-small course-enroll-button" type="button" data-course-name="<%= course.name %>">Enroll</button>
                         <a class="course-arrow" href="/signup" aria-label="Get started with <%= course.name %>">&rarr;</a>
                     </div>
+                    <p class="course-enroll-message" aria-live="polite"></p>
                 </article>
             <% }); %>
         </section>
     </main>
     <%- include('partials/footer') %>
+    <script src="/site.js" defer></script>
 </body>
 </html>

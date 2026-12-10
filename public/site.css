@@ -728,6 +728,28 @@ h3 {
     border-top: 1px solid #eff0f5;
 }
 
+.course-enroll-button {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 11px;
+}
+
+.course-enroll-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.course-enroll-message {
+    min-height: 16px;
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.course-enroll-message.error {
+    color: #b42318;
+}
+
 .course-price {
     color: var(--navy);
     font-size: 17px;

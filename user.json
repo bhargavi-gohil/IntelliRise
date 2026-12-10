@@ -38,5 +38,13 @@
     "salt": "499f9672a69c0bfe6f0c66beee490547",
     "passwordHash": "32e8c946fa327875b1f776a34e30349cdc35a1d110d8c19761303faf125eae7d77b61cf3c18225cfc1640a10e56f5a91b140e6c64b8fa7dab405b44449b2ca4b",
     "createdAt": "2026-12-10T04:45:41.256Z"
+  },
+  {
+    "id": 6,
+    "name": "xyz",
+    "email": "240305105092333@paruluniversity.ac.in",
+    "salt": "c094a930bed8597bdaf74a557e06ea4a",
+    "passwordHash": "785f69a9a4fb00a053b360726eaf552b2b86cd26954c6d81221d781bccd6d3c5f17f21aba2ffedc69dc30685bb1e81d61d4ef72bd996bcffb15bf2c12eb81894",
+    "createdAt": "2026-12-10T05:58:23.887Z"
   }
 ]

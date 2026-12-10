@@ -50,4 +50,33 @@
         });
     }
 
+    document.querySelectorAll('.course-enroll-button').forEach((button) => {
+        button.addEventListener('click', async () => {
+            const card = button.closest('.course-card');
+            const message = card.querySelector('.course-enroll-message');
+            button.disabled = true;
+            message.classList.remove('error');
+            message.textContent = 'Registering...';
+
+            try {
+                const response = await fetch('/api/course-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ courseName: button.dataset.courseName }),
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.message || 'Could not register for this course.');
+                }
+
+                button.textContent = 'Enrolled';
+                message.textContent = result.message;
+            } catch (error) {
+                message.classList.add('error');
+                message.textContent = error.message;
+                button.disabled = false;
+            }
+        });
+    });
+
 })();
