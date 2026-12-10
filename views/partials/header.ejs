@@ -1,0 +1,39 @@
+<header class="site-header">
+    <div class="header-content">
+        <a class="brand" href="/#home" aria-label="IntelliRise home">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M20 3.5 24.2 14l10.3 4.1-10.3 4.2L20 32.5l-4.2-10.2L5.5 18.1 15.8 14 20 3.5Z" fill="currentColor"/>
+                <path d="M29.5 25.5 31.4 30l4.6 1.8-4.6 1.8-1.9 4.6-1.8-4.6-4.5-1.8 4.5-1.8 1.8-4.5Z" fill="currentColor" opacity=".58"/>
+            </svg>
+            <span class="brand-word">Intelli<span>Rise</span></span>
+        </a>
+        <input class="nav-toggle-control" type="checkbox" id="site-nav-toggle">
+        <label class="nav-toggle" for="site-nav-toggle">
+            <span></span><span></span><span class="visually-hidden">Toggle navigation</span>
+        </label>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+            <% if (isHome) { %>
+                <a href="#home">Home</a>
+                <a href="#course">Courses</a>
+                <a href="#aboutus">About</a>
+                <a href="#privacypolicy">Privacy</a>
+                <a href="#team">Team</a>
+            <% } else { %>
+                <a href="/">Home</a>
+                <a href="/course">Courses</a>
+                <a href="/aboutus">About</a>
+                <a href="/privacypolicy">Privacy</a>
+                <a href="/team">Team</a>
+            <% } %>
+            <% if (currentUser) { %>
+                <span class="nav-user">Hi, <%= currentUser.name %></span>
+                <form class="nav-logout" action="/logout" method="post">
+                    <button class="button button-small button-outline" type="submit">Sign out</button>
+                </form>
+            <% } else { %>
+                <a class="nav-auth-link" href="/signin">Sign in</a>
+                <a class="button button-small" href="/signup">Get started</a>
+            <% } %>
+        </nav>
+    </div>
+</header>
