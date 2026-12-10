@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Python for Beginners",
+    "price": 499,
+    "description": "Learn the basics of programming by building small, useful projects from scratch.",
+    "instructor": "Aarav Mehta",
+    "category": "Tech",
+    "level": "Beginner",
+    "duration": "6 hours"
+  },
+  {
+    "name": "UX Design Fundamentals",
+    "price": 699,
+    "description": "Understand users, sketch ideas and test simple prototypes like a working designer.",
+    "instructor": "Isha Verma",
+    "category": "Design",
+    "level": "Beginner",
+    "duration": "8 hours"
+  },
+  {
+    "name": "Digital Marketing Essentials",
+    "price": 599,
+    "description": "Plan campaigns, write better content and measure what works across search and social.",
+    "instructor": "Karan Desai",
+    "category": "Business",
+    "level": "Intermediate",
+    "duration": "5 hours"
+  },
+  {
+    "name": "Spoken English Confidence",
+    "price": 0,
+    "description": "Practice real conversations for work and daily life, and speak up without hesitation.",
+    "instructor": "Priya Nair",
+    "category": "Languages",
+    "level": "All levels",
+    "duration": "7 hours"
+  },
+  {
+    "name": "Data Analysis with Excel",
+    "price": 399,
+    "description": "Clean messy data, build formulas and pivot tables, and turn numbers into clear charts.",
+    "instructor": "Rohan Shah",
+    "category": "Business",
+    "level": "Beginner",
+    "duration": "4 hours"
+  }
+]
