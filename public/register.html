@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <meta name="description" content="Create an IntelliRise account and take your next step in learning.">
+    <title>Register | IntelliRise</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        :root {
+            color: #17241d;
+            background: #f5f7f4;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background:
+                radial-gradient(ellipse at 86% 8%, rgba(196, 223, 194, 0.42), transparent 34rem),
+                #f5f7f4;
+        }
+
+        .page {
+            width: min(1050px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 27px 0;
+            border-bottom: 1px solid #dfe6df;
+        }
+
+        .brand {
+            color: #183b2b;
+            font: 800 24px 'Segoe UI', Arial, sans-serif;
+            letter-spacing: -1.5px;
+            text-decoration: none;
+        }
+
+        .brand span,
+        .intro h1 span {
+            color: #5b9b68;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .main-nav a {
+            color: #53645a;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .main-nav a:hover {
+            color: #28643a;
+        }
+
+        .back-link {
+            color: #53645a;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #28643a;
+        }
+
+        .intro {
+            padding: 62px 0 34px;
+        }
+
+        .eyebrow,
+        .step {
+            color: #548260;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .intro h1 {
+            margin: 16px 0 12px;
+            font: 700 clamp(42px, 7vw, 66px)/1.07 'Segoe UI', Arial, sans-serif;
+            letter-spacing: -3px;
+        }
+
+        .intro-copy,
+        .helper {
+            color: #66746b;
+            line-height: 1.6;
+        }
+
+        .registration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            padding: 28px;
+            border: 1px solid #e3e9e2;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 12px 35px rgba(37, 63, 43, 0.045);
+        }
+
+        .step {
+            margin: 0 0 19px;
+        }
+
+        .step span {
+            margin-left: 7px;
+            color: #87958a;
+        }
+
+        .panel h2 {
+            margin: 0 0 22px;
+            font: 700 22px 'Segoe UI', Arial, sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .panel label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #46564b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .panel input,
+        .panel select {
+            width: 100%;
+            min-height: 46px;
+            padding: 0 12px;
+            border: 1px solid #dce4dc;
+            border-radius: 8px;
+            color: #17241d;
+            background: #fff;
+            font: inherit;
+        }
+
+        .panel input:focus,
+        .panel select:focus {
+            outline: 3px solid rgba(91, 155, 104, 0.2);
+            border-color: #5b9b68;
+        }
+
+        .panel button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            min-height: 48px;
+            margin-top: 21px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 8px;
+            color: #fff;
+            background: #28643a;
+            cursor: pointer;
+            font: 600 14px 'Segoe UI', Arial, sans-serif;
+        }
+
+        .panel button:hover:not(:disabled) {
+            background: #1d512e;
+        }
+
+        .panel button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .helper {
+            margin: -12px 0 20px;
+            font-size: 14px;
+        }
+
+        .message {
+            min-height: 20px;
+            margin: 13px 0 0;
+            color: #28643a;
+            font-size: 13px;
+        }
+
+        .message.error {
+            color: #b42318;
+        }
+
+        .signed-in {
+            color: #53645a;
+            font-size: 13px;
+        }
+
+        footer {
+            padding: 35px 0;
+            color: #849087;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .page {
+                width: min(100% - 32px, 520px);
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 10px 14px;
+            }
+
+            .intro {
+                padding-top: 42px;
+            }
+
+            .registration-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 22px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body class="register-page">
+    <main class="page">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="IntelliRise home">
+                <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M20 3.5 24.2 14l10.3 4.1-10.3 4.2L20 32.5l-4.2-10.2L5.5 18.1 15.8 14 20 3.5Z" fill="currentColor"/>
+                    <path d="M29.5 25.5 31.4 30l4.6 1.8-4.6 1.8-1.9 4.6-1.8-4.6-4.5-1.8 4.5-1.8 1.8-4.5Z" fill="currentColor" opacity=".58"/>
+                </svg>
+                <span class="brand-word">Intelli<span>Rise</span></span>
+            </a>
+            <input class="nav-toggle-control" type="checkbox" id="register-nav-toggle">
+            <label class="nav-toggle" for="register-nav-toggle">
+                <span></span><span></span><span class="visually-hidden">Toggle navigation</span>
+            </label>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/course">Course</a>
+                <a href="/aboutus">About</a>
+                <a href="/privacypolicy">Privacy policy</a>
+                <a href="/team">Team</a>
+                <a href="/signup">Sign up</a>
+                <a href="/signin">Sign in</a>
+            </nav>
+        </header>
+
+        <section class="intro">
+            <p class="eyebrow">LEARN SOMETHING NEW</p>
+            <h1>Your next skill<br>starts <span>here.</span></h1>
+            <p class="intro-copy">Create your account, then pick a course that fits your goals.</p>
+        </section>
+
+        <section class="registration-grid" aria-label="Account and course registration">
+            <form id="register-form" class="panel">
+                <p class="step">01 <span>YOUR ACCOUNT</span></p>
+                <h2>Create an account</h2>
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+                <button type="submit">Create account <span aria-hidden="true">→</span></button>
+                <p id="register-message" class="message" aria-live="polite"></p>
+            </form>
+
+            <section class="panel course-panel">
+                <p class="step">02 <span>CHOOSE A COURSE</span></p>
+                <h2>Find your next course</h2>
+                <p class="helper">Create an account first to save your course registration.</p>
+                <form id="course-form">
+                    <label for="course">Available courses</label>
+                    <select id="course" name="courseName" required>
+                        <option value="">Loading courses...</option>
+                    </select>
+                    <button id="course-button" type="submit" disabled>Register for course <span aria-hidden="true">→</span></button>
+                </form>
+                <p id="course-message" class="message" aria-live="polite"></p>
+                <p id="signed-in" class="signed-in" aria-live="polite"></p>
+            </section>
+        </section>
+        <footer>
+            <strong>IntelliRise</strong><br>
+            Learn Smarter. Rise Further.
+        </footer>
+    </main>
+    <script>
+        const registerForm = document.getElementById('register-form');
+        const courseForm = document.getElementById('course-form');
+        const courseSelect = document.getElementById('course');
+        const courseButton = document.getElementById('course-button');
+        const registerMessage = document.getElementById('register-message');
+        const courseMessage = document.getElementById('course-message');
+        const signedIn = document.getElementById('signed-in');
+
+        async function sendForm(url, form) {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(form))),
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.message || 'Something went wrong.');
+            }
+            return result;
+        }
+
+        function showMessage(element, text, isError) {
+            element.textContent = text;
+            element.classList.toggle('error', isError);
+        }
+
+        async function loadCourses() {
+            const response = await fetch('/api/courses');
+            if (!response.ok) {
+                throw new Error('Could not load courses.');
+            }
+
+            const courses = await response.json();
+            courseSelect.replaceChildren(new Option('Choose a course', ''));
+            courses.forEach((course) => {
+                courseSelect.add(new Option(
+                    `${course.course_name} — ${course.price} · ${course.duration}`,
+                    course.course_name
+                ));
+            });
+        }
+
+        registerForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            showMessage(registerMessage, '', false);
+            try {
+                const result = await sendForm('/api/register', registerForm);
+                showMessage(registerMessage, result.message, false);
+                signedIn.textContent = `Signed in as ${result.user.name}. You can now enroll.`;
+                courseButton.disabled = false;
+                registerForm.reset();
+            } catch (error) {
+                showMessage(registerMessage, error.message, true);
+            }
+        });
+
+        courseForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            showMessage(courseMessage, '', false);
+            try {
+                const result = await sendForm('/api/course-register', courseForm);
+                showMessage(courseMessage, result.message, false);
+            } catch (error) {
+                showMessage(courseMessage, error.message, true);
+            }
+        });
+
+        Promise.all([
+            loadCourses(),
+            fetch('/api/me').then((response) => response.json()),
+        ]).then(([, result]) => {
+            if (result.user) {
+                signedIn.textContent = `Signed in as ${result.user.name}.`;
+                courseButton.disabled = false;
+            }
+        }).catch((error) => {
+            showMessage(courseMessage, error.message, true);
+        });
+    </script>
+</body>
+</html>

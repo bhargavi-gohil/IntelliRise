@@ -1,0 +1,15 @@
+{
+  "name": "edstar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple Express and EJS starter application",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}

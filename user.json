@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Bhargavi Gohil",
+    "email": "2403051050923@paruluniversity.ac.in",
+    "salt": "3bf3e666240bcc01142f6a42efc2fa58",
+    "passwordHash": "08f93b06e55e1e343dd176ef45be578120c159d12004f141a63909d2c47b25a9343adae360ba203f0776a4de506c0c99a9fb4a49fe39832e47f964d323a783ee",
+    "createdAt": "2026-12-09T06:31:45.074Z"
+  },
+  {
+    "id": 2,
+    "name": "Bhargavi Mahendrabhai Gohil",
+    "email": "bhargavigohil098@gmail.com",
+    "salt": "ddc8aa00a231ab89f993301e5372745b",
+    "passwordHash": "2e81b4a17e66543053ef57ab68331dd9a8a4cbe983095158b9850b6bf132f3c006927df697a875ff63f6f2401dc8af55b99de0c0f124934c3133e3bcc70e76e2",
+    "createdAt": "2026-12-09T06:34:30.674Z"
+  },
+  {
+    "id": 3,
+    "name": "xyz",
+    "email": "12345678@paruluniversity.ac.in",
+    "salt": "51d643ab8d783c26b35e4c4491b0c5ae",
+    "passwordHash": "0c8e20b73f09f0569e9b8933e25b51db9484091a89ffd68be8402de0265f77af7ed162e6cfe9ccf42aaf8d9f94eda1c23986d38e98b2cbbdbcbceb80247770db",
+    "createdAt": "2026-12-09T06:40:23.302Z"
+  },
+  {
+    "id": 4,
+    "name": "Bhargaviiiii",
+    "email": "12323243@email.com",
+    "salt": "7eee6b425f8fbc70b49f4907d918afc2",
+    "passwordHash": "54a1748aaf362cd694fb6cf11b9e689c421f0c70a05e12140040c102ab4a7b18b24804dca95f7b29ae25d4306f82ca4ccb11ac334aac420b5b5a2f02ad897a72",
+    "createdAt": "2026-12-09T06:46:44.879Z"
+  },
+  {
+    "id": 5,
+    "name": "Hello",
+    "email": "240305105011111@paruluniversity.ac.in",
+    "salt": "499f9672a69c0bfe6f0c66beee490547",
+    "passwordHash": "32e8c946fa327875b1f776a34e30349cdc35a1d110d8c19761303faf125eae7d77b61cf3c18225cfc1640a10e56f5a91b140e6c64b8fa7dab405b44449b2ca4b",
+    "createdAt": "2026-12-10T04:45:41.256Z"
+  },
+  {
+    "id": 6,
+    "name": "xyz",
+    "email": "240305105092333@paruluniversity.ac.in",
+    "salt": "c094a930bed8597bdaf74a557e06ea4a",
+    "passwordHash": "785f69a9a4fb00a053b360726eaf552b2b86cd26954c6d81221d781bccd6d3c5f17f21aba2ffedc69dc30685bb1e81d61d4ef72bd996bcffb15bf2c12eb81894",
+    "createdAt": "2026-12-10T05:58:23.887Z"
+  }
+]

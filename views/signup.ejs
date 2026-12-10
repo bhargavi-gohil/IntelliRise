@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>Create your account | IntelliRise</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+    <%- include('partials/header', { isHome: false }) %>
+    <main class="page auth-layout">
+        <section class="auth-aside">
+            <p class="eyebrow">YOUR NEXT CHAPTER</p>
+            <h1>Make space for what you want to learn.</h1>
+            <p>Create an IntelliRise account to start exploring courses and practical new skills.</p>
+            <div class="auth-aside-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        </section>
+        <section class="auth-card" aria-labelledby="signup-title">
+            <div class="auth-card-heading">
+                <h2 id="signup-title">Create your account</h2>
+                <p>It only takes a moment to get started.</p>
+            </div>
+            <% if (error) { %>
+                <p class="form-error" role="alert"><%= error.replace(/EdStar/g, 'IntelliRise') %></p>
+            <% } %>
+            <form class="auth-form" action="/signup" method="post">
+                <label for="signup-name">Full name
+                    <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                </label>
+                <label for="signup-email">Email address
+                    <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </label>
+                <label for="signup-password">Password
+                    <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                </label>
+                <button class="button" type="submit">Create account <span aria-hidden="true">&rarr;</span></button>
+            </form>
+            <p class="auth-note">Already have an account? <a href="/signin">Sign in</a>.</p>
+        </section>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>

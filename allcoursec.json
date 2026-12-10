@@ -1,0 +1,17 @@
+[
+  {
+    "course_name": "HTML Basics",
+    "price": "$49",
+    "duration": "4 weeks"
+  },
+  {
+    "course_name": "CSS Fundamentals",
+    "price": "$59",
+    "duration": "5 weeks"
+  },
+  {
+    "course_name": "JavaScript for Beginners",
+    "price": "$79",
+    "duration": "6 weeks"
+  }
+]

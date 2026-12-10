@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>Privacy policy | IntelliRise</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+    <%- include('partials/header', { isHome: false }) %>
+    <main class="page">
+        <section class="page-heading">
+            <p class="eyebrow">YOUR INFORMATION MATTERS</p>
+            <h1>Privacy policy</h1>
+            <p class="page-intro">Learn what information this IntelliRise project currently handles.</p>
+        </section>
+        <section class="content-panel">
+            <h2>Project privacy information</h2>
+            <p>IntelliRise currently stores account names, email addresses, password salts, password hashes, and account creation dates in a local <code>user.json</code> file. Passwords are stored as derived hashes, not as plain text. This project does not yet include a complete production privacy policy, data-retention process, or user data deletion workflow.</p>
+            <p>Before using IntelliRise with real users, document the hosting environment, access controls, retention period, user rights, and a contact method, and review the policy for the laws that apply to your service.</p>
+        </section>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>
