@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>Sign in | IntelliRise</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+    <%- include('partials/header', { isHome: false }) %>
+    <main class="page auth-layout">
+        <section class="auth-aside">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Pick up where your curiosity left off.</h1>
+            <p>Sign in to IntelliRise and keep exploring courses that move you forward.</p>
+            <div class="auth-aside-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        </section>
+        <section class="auth-card" aria-labelledby="signin-title">
+            <div class="auth-card-heading">
+                <h2 id="signin-title">Sign in to IntelliRise</h2>
+                <p>Enter your account details to continue.</p>
+            </div>
+            <% if (error) { %>
+                <p class="form-error" role="alert"><%= error.replace(/EdStar/g, 'IntelliRise') %></p>
+            <% } %>
+            <form class="auth-form" action="/signin" method="post">
+                <label for="signin-email">Email address
+                    <input id="signin-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </label>
+                <label for="signin-password">Password
+                    <input id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                </label>
+                <button class="button" type="submit">Sign in <span aria-hidden="true">&rarr;</span></button>
+            </form>
+            <p class="auth-note">New to IntelliRise? <a href="/signup">Create an account</a>.</p>
+        </section>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>
